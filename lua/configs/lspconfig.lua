@@ -1,6 +1,6 @@
 require("nvchad.configs.lspconfig").defaults()
 
-local servers = { "fsautocomplete", "pyright", "kotlin-lsp"}
+local servers = { "fsautocomplete" }
 vim.lsp.enable(servers)
 
 require'lspconfig'.fsautocomplete.setup{
