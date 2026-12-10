@@ -1,7 +1,21 @@
 require("nvchad.configs.lspconfig").defaults()
 
--- FsAutoComplete 0.83.0 fails to initialize with the experimental adaptive server.
-vim.lsp.config("fsautocomplete", { cmd = { "fsautocomplete" } })
+vim.api.nvim_create_autocmd("LspAttach", {
+  group = vim.api.nvim_create_augroup("FSharpLsp", { clear = true }),
+  callback = function(args)
+    local client = vim.lsp.get_client_by_id(args.data.client_id)
+    if not client or client.name ~= "fsautocomplete" then
+      return
+    end
+
+    if client:supports_method("textDocument/inlayHint", args.buf) then
+      vim.lsp.inlay_hint.enable(true, { bufnr = args.buf })
+    end
+    if client:supports_method("textDocument/codeLens", args.buf) then
+      vim.lsp.codelens.enable(true, { bufnr = args.buf })
+    end
+  end,
+})
 
 local servers = { "html", "cssls", "fsautocomplete", "jsonls" }
 vim.lsp.enable(servers)
